@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Pribadi</title>
+    <!-- Google Fonts & FontAwesome untuk Ikon -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* CSS RESET & VARIABLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary-color: #6c63ff;
+            --text-color: #333333;
+            --bg-color: #f9f9f9;
+            --white: #ffffff;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* HEADER & NAVBAR */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: var(--white);
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* SECTION STYLING */
+        section {
+            padding: 100px 8% 80px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .section-title span {
+            color: var(--primary-color);
+        }
+
+        /* HOME SECTION */
+        #home {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .home-content {
+            flex: 1;
+        }
+
+        .home-content h3 {
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+
+        .home-content h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 10px 0;
+        }
+
+        .home-content p {
+            margin-bottom: 25px;
+            color: #666;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            box-shadow: var(--shadow);
+            transition: opacity 0.3s ease;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .home-img {
+            flex: 1;
+            text-align: center;
+        }
+
+        .home-img img {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 50%;
+            border: 5px solid var(--primary-color);
+            box-shadow: var(--shadow);
+        }
+
+        /* ABOUT SECTION */
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .about-stats {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .stat-box {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-box h3 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        /* SCHOOL SECTION */
+        .school-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            align-items: center;
+        }
+
+        .school-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .school-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .school-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .school-info {
+            padding: 20px;
+        }
+
+        .school-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            color: var(--text-color);
+        }
+
+        .school-info span {
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            font-weight: 500;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .school-info p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* PROJECT SECTION */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .project-info h3 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .project-info p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        /* SKILL SECTION */
+        .skill-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-box {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .skill-box h3 {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: var(--primary-color);
+            border-radius: 5px;
+        }
+
+        /* CONTACT SECTION */
+        .contact-container {
+            display: flex;
+            justify-content: center;
+        }
+
+        .contact-form {
+            width: 100%;
+            max-width: 600px;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group input, 
+        .input-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .input-group textarea {
+            height: 150px;
+            resize: none;
+        }
+
+        .input-group input:focus, 
+        .input-group textarea:focus {
+            border-color: var(--primary-color);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: var(--white);
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+
+        /* MEDIA QUERIES (RESPONSIF UNTUK HP & TABLET) */
+        @media (max-width: 991px) {
+            header {
+                padding: 20px 5%;
+            }
+            section {
+                padding: 100px 5% 60px;
+            }
+            #home {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 140px;
+            }
+            .about-container {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                box-shadow: var(--shadow);
+                transition: 0.3s ease;
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .home-content h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER & NAVBAR -->
+    <header>
+        <a href="#home" class="logo">Portofolio.</a>
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#school">School</a></li>
+            <li><a href="#project">Project</a></li>
+            <li><a href="#skill">Skill</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </header>
+
+    <!-- HOME SECTION -->
+    <section id="home">
+        <div class="home-content">
+            <h3>Halo, Saya</h3>
+            <h1>Maul Alexander D'Caprio</h1>
+            <p>Saya seorang murid SMK di SMK SENOPATI, yang sedang mencoba membuat project website pertama saya.</p>
+            <a href="#contact" class="btn">Hubungi Saya</a>
+        </div>
+        <div class="home-img">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBW9bubvvIxffJnoc92u93M74TSKcqooiZfmnVUYqQdWWRFLdCTq0Vn0gN&s=10" alt="Foto Profil">
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <h2 class="section-title">Tentang <span>Saya</span></h2>
+        <div class="about-container">
+            <div class="about-text">
+                <p>Saya adalah seorang progammer pemula yang sedang belajar membuat website portofolio pertama saya.</p>
+                <p>saya harap ini adalah langkah awal saya yang bisa membuat nasib saya di masa depan menjadi lebih baik.</p>
+                <a href="#school" class="btn">Lihat Sekolah Saya</a>
+            </div>
+            <div class="about-stats">
+                <div class="stat-box">
+                    <h3>1 hari</h3>
+                    <p>pengalaman 1 jam lalu</p>
+                </div>
+                <div class="stat-box">
+                    <h3>1</h3>
+                    <p>ya ini project nya baru selesai</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCHOOL SECTION -->
+    <section id="school">
+        <h2 class="section-title">Tempat <span>Sekolah</span></h2>
+        <div class="school-container">
+            <div class="school-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSA5YtC53eYJ-1oItV1uMNnflXxBkzbi2Q_X0ZZq8NRw2MH4u75PpGnX_MK&s=10" alt="Gedung Sekolah">
+                <div class="school-info">
+                    <h3>SMA / SMK Senopati</h3>
+                    <span>2026 - kelas X RPL</span>
+                    <p>Tempat saya menimba ilmu, mendalami bidang teknologi, dan aktif mengembangkan minat di dunia pemrograman.</p>
+                </div>
+            </div>
+            <div class="school-card">
+                <img src="https://radarjatim.id/wp-content/uploads/2024/09/WhatsApp-Image-2024-09-09-at-14.36.12-988x570.jpeg" alt="Suasana Sekolah">
+                <div class="school-info">
+                    <h3>Fasilitas & Lingkungan Belajar</h3>
+                    <span>Salah satu fasilitas nya</span>
+                    <p>lapangan tempat warga senopati melakukan aktifitas nya</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECT SECTION -->
+    <section id="project">
+        <h2 class="section-title">Project <span>Terbaru</span></h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <img src="https://assets.kompasiana.com/items/album/2023/03/22/2709288676-641af6f5d3aa0f09ce27f072.jpg?t=o&v=300" alt="Project 1">
+                <div class="project-info">
+                    <h3>mas bro</h3>
+                    <p>Platform melihat foto mas bro.</p>
+                    <a href="#" class="btn" style="padding: 8px 15px; font-size: 0.9rem;">Detail</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdznqVN2Yq4jSoSiREC4zAHb0uCI06IAnPEsjE2vmFzrMlKZX8I9AXzL4&s=10" alt="Project 2">
+                <div class="project-info">
+                    <h3>mas bro 2</h3>
+                    <p>no caption.</p>
+                    <a href="#" class="btn" style="padding: 8px 15px; font-size: 0.9rem;">Detail</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://image.idn.media/post/20230214/foto-cover-01a35d7cd49a944fbe014fa4b531f544.jpg" alt="Project 3">
+                <div class="project-info">
+                    <h3>mas bro belajar</h3>
+                    <p>pemula bang.</p>
+                    <a href="#" class="btn" style="padding: 8px 15px; font-size: 0.9rem;">Detail</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILL SECTION -->
+    <section id="skill">
+        <h2 class="section-title">Keahlian <span>Saya</span></h2>
+        <div class="skill-container">
+            <div class="skill-box">
+                <h3>HTML / CSS <span>90%</span></h3>
+                <div class="progress-bar"><div class="progress" style="width: 90%;"></div></div>
+            </div>
+            <div class="skill-box">
+                <h3>JavaScript <span>75%</span></h3>
+                <div class="progress-bar"><div class="progress" style="width: 75%;"></div></div>
+            </div>
+            <div class="skill-box">
+                <h3>UI/UX Design <span>80%</span></h3>
+                <div class="progress-bar"><div class="progress" style="width: 80%;"></div></div>
+            </div>
+            <div class="skill-box">
+                <h3>React JS <span>65%</span></h3>
+                <div class="progress-bar"><div class="progress" style="width: 65%;"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <h2 class="section-title">Hubungi <span>Saya</span></h2>
+        <div class="contact-container">
+            <form class="contact-form">
+                <div class="input-group">
+                    <input type="text" placeholder="Nama Lengkap" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" placeholder="Alamat Email" required>
+                </div>
+                <div class="input-group">
+                    <textarea placeholder="Pesan Anda..." required></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; border: none; cursor: pointer;">Kirim Pesan</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Maul Alexander D'Caprio. Hak Cipta Dilindungi.</p>
+    </footer>
+
+    <!-- JAVASCRIPT SEDERHANA UNTUK MENU HP -->
+    <script>
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Menutup menu saat salah satu link diklik (di HP)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
